@@ -1,40 +1,112 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/create-next-app).
+# Controle de Vendas para Pequenos Comércios
 
-## Getting Started
+Este projeto é um sistema web completo para controle de produtos, estoque, clientes e vendas, ideal para pequenos comércios e negócios familiares.
 
-First, run the development server:
+## Stack
+- Next.js 14 (App Router)
+- TypeScript
+- TailwindCSS
+- Prisma ORM
+- SQLite (preparado para PostgreSQL)
+- API Routes Next.js
+- Deploy na Vercel
+- Chart.js para gráficos
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Funcionalidades Detalhadas
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Dashboard
+- Gráficos de vendas por dia, produtos mais vendidos e faturamento mensal
+- Destaque de produtos recém-cadastrados e promoções
+- Controle de metas de vendas
 
-You can start editing the page by modifying `app/route.ts`. The page auto-updates as you edit the file.
+### Cadastro de Produtos
+- Campos: nome, preço, estoque, categoria, descrição
+- Busca inteligente por nome, categoria
+- Destaque de novidades
 
-## Learn More
+### Cadastro de Clientes
+- Campos: nome, telefone, preferências
+- Histórico de compras
 
-To learn more about Next.js, take a look at the following resources:
+### Registro de Vendas
+- Campos: cliente, data/hora, itens, observação
+- Sugestão automática de produtos para clientes
+- Área de comentários/observações
+- Notificações de vendas acima da média
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Relatórios
+- Filtros por data/hora, cliente, categoria
+- Histórico de vendas e produtos cadastrados
+- Exportação de relatórios em PDF e Excel
+- Visualização de ticket médio, total por forma de pagamento
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Notificações
+- Alerta automático para estoque baixo
+- Feedback visual e animações
 
-## Deploy on Vercel
+### Busca Inteligente
+- Filtre vendas/produtos por nome, data, categoria ou cliente
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Controle de Metas
+- Defina metas de vendas e acompanhe progresso
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+### Área de Comentários
+- Registre observações sobre vendas ou produtos
 
-## API Routes
+## Estrutura de Pastas
+- /app
+- /components
+- /lib
+- /prisma
+- /types
+- /app/api
 
-This directory contains example API routes for the headless API app.
+## Como rodar o projeto
 
-For more details, see [route.js file convention](https://nextjs.org/docs/app/api-reference/file-conventions/route).
+1. Instale as dependências:
+   ```bash
+   npm install
+   ```
+2. Configure o banco de dados:
+   - Copie `.env.example` para `.env`.
+   - Por padrão, usa SQLite. Para PostgreSQL, altere a variável `DATABASE_URL`.
+3. Rode as migrations:
+   ```bash
+   npx prisma migrate dev
+   ```
+4. (Opcional) Rode o seed:
+   ```bash
+   npx ts-node prisma/seed.ts
+   ```
+5. Inicie o servidor:
+   ```bash
+   npm run dev
+   ```
+
+## Deploy
+
+Pronto para deploy na Vercel. Basta conectar o repositório e configurar as variáveis de ambiente.
+
+## Observações
+- Código organizado e tipado
+- Componentes reutilizáveis
+- Server Components quando possível
+- Animações e feedback visual
+- Relatórios detalhados e exportáveis
+- Dashboard com gráficos
+- Busca e filtros inteligentes
+- Controle de metas
+- Notificações automáticas
+
+## Histórico de Implementações
+- DashboardCharts: gráficos de vendas, produtos e faturamento
+- Notification: alertas visuais para vendas e estoque
+- MetaControl: controle de metas de vendas
+- ClienteForm: cadastro completo de clientes
+- ExportReport: exportação de relatórios
+- ProdutoForm e VendaForm: campos completos e criativos
+- RelatorioResumo: histórico detalhado de vendas e produtos
+
+---
+
+Este sistema foi pensado para ajudar você e sua mãe a inovar, controlar e crescer o negócio, com recursos modernos, visual atraente e facilidade de uso.

@@ -1,0 +1,65 @@
+// Prisma schema para controle de vendas
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Produto {
+  id           String   @id @default(uuid())
+  nome         String
+  preco        Float
+  estoqueAtual Int
+  codigo       String?  @unique
+  dataCriacao  DateTime @default(now())
+  itensVenda   ItemVenda[]
+}
+
+model Cliente {
+  id           String   @id @default(uuid())
+  nome         String
+  telefone     String
+  observacao   String?
+  dataCriacao  DateTime @default(now())
+  vendas       Venda[]
+}
+
+model Venda {
+  id             String     @id @default(uuid())
+  clienteId      String?
+  cliente        Cliente?   @relation(fields: [clienteId], references: [id])
+  valorTotal     Float
+  formaPagamento FormaPagamento
+  valorRecebido  Float?
+  troco          Float?
+  tipoTroco      TipoTroco?
+  dataVenda      DateTime   @default(now())
+  itensVenda     ItemVenda[]
+}
+
+model ItemVenda {
+  id            String   @id @default(uuid())
+  vendaId       String
+  venda         Venda    @relation(fields: [vendaId], references: [id])
+  produtoId     String
+  produto       Produto  @relation(fields: [produtoId], references: [id])
+  quantidade    Int
+  precoUnitario Float
+  subtotal      Float
+}
+
+enum FormaPagamento {
+  PIX
+  CartaoCredito
+  CartaoDebito
+  Dinheiro
+}
+
+enum TipoTroco {
+  dinheiro
+  pix
+}

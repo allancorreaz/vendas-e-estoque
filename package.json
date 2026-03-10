@@ -8,7 +8,9 @@
     "start": "next start"
   },
   "dependencies": {
-    "next": "16.1.6"
+    "@prisma/client": "^6.19.2",
+    "next": "16.1.6",
+    "prisma": "^6.19.2"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
