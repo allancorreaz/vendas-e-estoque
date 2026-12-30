@@ -12,6 +12,9 @@ export function Sidebar() {
           <li><Link href="/produtos/cadastro"><span style={{color:'#fff'}}>Cadastrar Produto</span></Link></li>
           <li><Link href="/clientes">Clientes</Link></li>
           <li><Link href="/relatorios">Relatórios</Link></li>
+          <li><Link href="/privacidade">Privacidade</Link></li>
+          <li><Link href="/termos">Termos</Link></li>
+          <li><Link href="/cookies">Cookies</Link></li>
         </ul>
       </nav>
     </aside>

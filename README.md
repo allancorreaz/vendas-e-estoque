@@ -1,5 +1,7 @@
 # Controle de Vendas para Pequenos Comércios
 
+**Status: em desenvolvimento/estudo, sem publicação comercial.** Privacidade, termos e cookies estão nas rotas `/privacidade`, `/termos` e `/cookies` do app.
+
 Este projeto é um sistema web completo para controle de produtos, estoque, clientes e vendas, ideal para pequenos comércios e negócios familiares.
 
 ## Stack
